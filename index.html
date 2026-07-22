@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizan — Regulatory intelligence for Islamic financial institutions</title>
+<meta name="description" content="Mizan monitors every SC and Bank Negara channel and tells your compliance team, in plain English, what changed, who it binds, and the deadline — quoted from source, never guessed.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   MIZAN — single-file marketing site (placeholder content pass)
+   Palette: deep navy (logo ink) + electric blue (logo signal /
+   wave background). Brass reserved as the single warm focal
+   accent on the hero balance scale only.
+   All copy marked [PLACEHOLDER] needs your real input.
+   ============================================================ */
+
+:root{
+  /* ---- Base / ink (from logo #0B1E33) ---- */
+  --navy-950:#070C16;
+  --navy-900:#0A1424;
+  --navy-800:#0B1E33;
+  --navy-700:#122A44;
+  --navy-600:#1B3A5B;
+  --hairline:rgba(160,190,230,0.12);
+  --hairline-strong:rgba(160,190,230,0.20);
+
+  /* ---- Electric blue (logo signal #3B5BFF + wave field) ---- */
+  --blue-500:#3B5BFF;
+  --blue-400:#5B7BFF;
+  --blue-300:#8AA6FF;
+  --cyan-400:#4DA3FF;
+  --blue-glow:rgba(59,91,255,0.35);
+
+  /* ---- Brass (hero scale only — the one warm accent) ---- */
+  --brass-hi:#E8CE93;
+  --brass:#C6A15B;
+  --brass-lo:#9A7A3E;
+
+  /* ---- Text ---- */
+  --text-hi:#EDF2FB;
+  --text-mid:#AEBED6;
+  --text-low:#6B7C97;
+  --on-blue:#070C16;
+
+  /* ---- State (quiet, institutional) ---- */
+  --verify:#6FBF8F;
+  --flag:#D69A47;
+
+  /* ---- System ---- */
+  --font-serif:"Fraunces",Georgia,serif;
+  --font-sans:"IBM Plex Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --maxw:1120px;
+  --prose:680px;
+  --r-card:16px;
+  --r-btn:10px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  font-family:var(--font-sans);
+  background:var(--navy-950);
+  color:var(--text-mid);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Page-wide backdrop: the real wave photograph, held far back under a
+   heavy navy wash so text stays readable across all sections */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(7,12,22,.92) 0%, rgba(7,12,22,.95) 55%, rgba(7,12,22,.97) 100%),
+    url("assets/backdrop.jpg") center 30% / cover no-repeat fixed;
+}
+/* Girih lattice texture (restrained, ~2% opacity) */
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238AA6FF' stroke-width='1'%3E%3Cpath d='M60 0l60 60-60 60L0 60z'/%3E%3Cpath d='M60 20l40 40-40 40-40-40z'/%3E%3Cpath d='M60 40l20 20-20 20-20-20z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:120px 120px;
+}
+.wrap{position:relative; z-index:1}
+
+/* Seamless scroll fade: a second, brighter pass of the same image
+   (same crop + fixed attachment as body::before, so nothing jumps),
+   masked to dissolve gradually over ~2 viewport-heights. This is what
+   makes the vivid hero waves melt into the steady page wash instead
+   of cutting off at the hero's edge. */
+.backdrop-fade{
+  position:absolute; top:0; left:0; right:0; height:230vh; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(7,12,22,.25) 0%, rgba(7,12,22,.6) 100%),
+    url("assets/backdrop.jpg") center 30% / cover no-repeat fixed;
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 20%, transparent 90%);
+          mask-image:linear-gradient(180deg, #000 0%, #000 20%, transparent 90%);
+}
+@media(max-width:720px){.backdrop-fade{height:170vh}}
+
+a{color:var(--blue-300); text-decoration:none}
+a:hover{color:var(--blue-400)}
+
+.container{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+section{padding:104px 0; position:relative}
+@media(max-width:720px){section{padding:64px 0}}
+
+/* ---- Type ---- */
+.eyebrow{
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--blue-300);
+}
+h1,h2,h3{font-family:var(--font-serif); font-weight:400; color:var(--text-hi); line-height:1.1; letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:20px; font-weight:500}
+.lead{font-size:clamp(17px,2vw,20px); color:var(--text-mid); max-width:var(--prose)}
+.sub{color:var(--text-mid)}
+.mono{font-family:var(--font-mono); font-size:13px; letter-spacing:.02em}
+.section-kicker{margin-bottom:14px}
+.section-head{max-width:760px; margin-bottom:56px}
+.section-head p{margin-top:16px; font-size:17px}
+
+/* ---- Buttons ---- */
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-sans); font-size:15px; font-weight:500;
+  padding:13px 22px; border-radius:var(--r-btn); cursor:pointer;
+  border:1px solid transparent; transition:.2s ease;
+}
+.btn-primary{background:var(--blue-500); color:#fff; box-shadow:0 8px 30px var(--blue-glow)}
+.btn-primary:hover{background:var(--blue-400); color:#fff}
+.btn-ghost{background:transparent; color:var(--text-hi); border-color:var(--hairline-strong)}
+.btn-ghost:hover{border-color:var(--blue-400); color:#fff}
+
+/* ---- Chips / tags ---- */
+.chip{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  padding:5px 10px; border-radius:6px; border:1px solid var(--hairline-strong);
+  color:var(--text-low);
+}
+.chip.live{color:var(--blue-300); border-color:rgba(59,91,255,.4)}
+.chip.soon{color:var(--flag); border-color:rgba(214,154,71,.35)}
+.chip.verify{color:var(--verify); border-color:rgba(111,191,143,.35)}
+
+/* ---- Cards ---- */
+.card{
+  background:linear-gradient(180deg, rgba(27,58,91,.28), rgba(11,30,51,.28));
+  border:1px solid var(--hairline);
+  border-radius:var(--r-card);
+  padding:28px;
+  position:relative;
+}
+
+/* ---- Glowing hover effect (ported from Aceternity UI's GlowingEffect;
+   re-themed to our navy/blue/brass palette, and turned up for visibility
+   against a dark background). A bright conic-gradient arc chases the
+   pointer around a card's border — a crisp ring plus a blurred bloom
+   behind it — restricted to the border band via a two-layer intersect
+   mask, so the interior is always fully masked out and never washes
+   over text. --glow-start/--glow-active live on .card (inherited, so
+   both child layers read them); JS only has to touch one element per
+   card. @property lets --glow-start transition smoothly instead of
+   jumping. Skipped entirely under reduced-motion, and never attached
+   to .road-card — the roadmap stays deliberately quiet. */
+@property --glow-start{ syntax:'<number>'; inherits:true; initial-value:0; }
+@property --glow-active{ syntax:'<number>'; inherits:true; initial-value:0; }
+.card{ --glow-start:0; --glow-active:0; --glow-spread:80; }
+.glow-fx, .glow-bloom{
+  position:absolute; z-index:1; pointer-events:none; border-radius:inherit;
+  background:
+    radial-gradient(circle at 15% 20%, #EDF2FB 0%, rgba(237,242,251,0) 22%),
+    radial-gradient(circle at 85% 25%, #8AA6FF 0%, rgba(138,166,255,0) 30%),
+    radial-gradient(circle at 80% 85%, #E8CE93 0%, rgba(232,206,147,0) 32%),
+    radial-gradient(circle at 20% 80%, #4DA3FF 0%, rgba(77,163,255,0) 32%),
+    conic-gradient(from 236deg at 50% 50%,
+      #3B5BFF 0%, #8AA6FF 20%, #EDF2FB 40%, #C6A15B 60%, #4DA3FF 80%, #3B5BFF 100%);
+  background-attachment:fixed;
+  opacity:var(--glow-active);
+  -webkit-mask-clip:padding-box, border-box;
+          mask-clip:padding-box, border-box;
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(#0000,#0000),
+    conic-gradient(from calc((var(--glow-start) - var(--glow-spread))*1deg), #0000 0deg, #fff, #0000 calc(var(--glow-spread)*2deg));
+  mask-image:
+    linear-gradient(#0000,#0000),
+    conic-gradient(from calc((var(--glow-start) - var(--glow-spread))*1deg), #0000 0deg, #fff, #0000 calc(var(--glow-spread)*2deg));
+}
+.glow-fx{
+  inset:-4px; border:4px solid transparent;
+  transition:--glow-start .35s cubic-bezier(.16,1,.3,1), opacity .25s ease;
+}
+.glow-bloom{
+  inset:-14px; border:14px solid transparent;
+  filter:blur(18px);
+  opacity:calc(var(--glow-active) * .95);
+  transition:--glow-start .35s cubic-bezier(.16,1,.3,1), opacity .25s ease;
+}
+.road-card .glow-fx, .road-card .glow-bloom{display:none}
+@media (prefers-reduced-motion:reduce){.glow-fx, .glow-bloom{display:none}}
+.grid{display:grid; gap:20px}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g-3,.g-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g-2,.g-3,.g-4{grid-template-columns:1fr}}
+
+/* ---- Header ---- */
+header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(7,12,22,.72);
+  border-bottom:1px solid var(--hairline);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+.brand{display:flex; align-items:center; gap:11px}
+.brand span{font-size:20px; font-weight:600; color:var(--text-hi); letter-spacing:-.02em; font-family:var(--font-sans)}
+.nav-links{display:flex; align-items:center; gap:28px}
+.nav-links a{color:var(--text-mid); font-size:14px}
+.nav-links a:hover{color:var(--text-hi)}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ---- Hero ---- */
+.hero{padding-top:72px; padding-bottom:88px; position:relative}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr; gap:8px}}
+.hero h1{margin:18px 0 22px}
+.hero .lead{margin-bottom:32px}
+.cta-row{display:flex; gap:14px; flex-wrap:wrap}
+.trust-strip{margin-top:34px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; color:var(--text-low)}
+.trust-strip .dot{width:5px; height:5px; border-radius:50%; background:var(--blue-400)}
+
+/* ---- Hero visual: raw fragments dissolving into one verified brief ----
+   Ported from the earlier design. Loops forever: four scattered source
+   snippets fade/drift away while the structured brief settles in — the
+   thesis ("noise in, one verified brief out") as motion. Decorative
+   only (aria-hidden); the same claim is made in the surrounding copy. */
+.hero-visual{position:relative; height:420px}
+@media(max-width:960px){.hero-visual{height:360px; margin-top:12px}}
+.frag{
+  position:absolute; width:210px; padding:14px 16px;
+  background:var(--navy-700); border:1px solid var(--hairline-strong);
+  border-radius:8px; font-family:var(--font-mono); font-size:11px; line-height:1.5;
+  color:var(--text-low);
+  animation:fragDissolve 4.5s ease-in-out infinite;
+}
+@media(max-width:960px){.frag{width:170px; font-size:10px; padding:10px 12px}}
+.frag.f1{top:4%; left:0; transform:rotate(-6deg); animation-delay:0s}
+.frag.f2{top:0; right:2%; transform:rotate(4deg); animation-delay:.3s}
+.frag.f3{bottom:20%; left:-2%; transform:rotate(3deg); animation-delay:.6s}
+.frag.f4{bottom:2%; right:4%; transform:rotate(-4deg); animation-delay:.9s}
+.brief-card{
+  position:absolute; top:50%; left:50%; width:300px;
+  transform:translate(-50%,-50%);
+  background:var(--navy-700); border:1px solid var(--brass);
+  border-radius:10px; padding:22px;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+  animation:cardArrive 4.5s ease-in-out infinite;
+}
+@media(max-width:960px){.brief-card{width:250px; padding:18px}}
+.brief-chips{display:flex; align-items:center; gap:8px; margin-bottom:12px}
+.brief-chip{font-family:var(--font-mono); font-size:11px; font-weight:500; padding:3px 8px; border-radius:4px}
+.brief-chip.reg{background:rgba(198,161,91,.14); color:var(--brass)}
+.brief-chip.shariah{background:rgba(111,191,143,.14); color:var(--verify)}
+.brief-title{font-family:var(--font-sans); font-size:15px; font-weight:600; line-height:1.4; margin:0 0 16px; color:var(--text-hi)}
+.brief-row{display:flex; justify-content:space-between; gap:12px; font-size:12px; margin-bottom:8px}
+.brief-row dt{color:var(--text-low)}
+.brief-row dd{color:var(--text-mid); margin:0; text-align:right}
+.visual-caption{position:absolute; bottom:-30px; left:0; right:0; text-align:center; font-family:var(--font-mono); font-size:11px; letter-spacing:.05em; color:var(--text-low)}
+@keyframes fragDissolve{
+  0%,8%{opacity:.85}
+  45%,100%{opacity:0; transform:translateY(-14px) scale(.96)}
+}
+@keyframes cardArrive{
+  0%,40%{opacity:0; transform:translate(-50%,-46%) scale(.94)}
+  55%,92%{opacity:1; transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:1; transform:translate(-50%,-50%) scale(1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .frag{animation:none; opacity:.85}
+  .brief-card{animation:none; opacity:1; transform:translate(-50%,-50%)}
+}
+
+/* ---- Product frame (honest placeholder) ---- */
+.product-frame{
+  border:1px solid var(--hairline-strong); border-radius:14px; overflow:hidden;
+  background:var(--navy-800);
+}
+.product-frame .bar{display:flex; gap:6px; padding:12px 14px; border-bottom:1px solid var(--hairline); background:var(--navy-900)}
+.product-frame .bar i{width:10px; height:10px; border-radius:50%; background:var(--navy-600); display:inline-block}
+.placeholder-note{
+  padding:44px 24px; text-align:center; color:var(--text-low);
+  background:repeating-linear-gradient(135deg, rgba(59,91,255,.04) 0 12px, transparent 12px 24px);
+}
+.placeholder-note strong{display:block; color:var(--text-mid); font-family:var(--font-mono); font-size:13px; letter-spacing:.04em; margin-bottom:6px}
+
+/* ---- Steps ---- */
+.step-num{font-family:var(--font-mono); font-size:13px; color:var(--blue-300); margin-bottom:14px}
+.step-icon{width:40px; height:40px; margin-bottom:16px; color:var(--blue-400)}
+.callout{
+  border-left:2px solid var(--blue-500); padding:16px 20px; margin-top:22px;
+  background:rgba(59,91,255,.06); border-radius:0 10px 10px 0;
+}
+
+/* ---- Problem checklist ---- */
+.checklist{display:flex; flex-direction:column; gap:10px}
+.check-row{display:flex; align-items:center; gap:12px; padding:12px 16px; border:1px solid var(--hairline); border-radius:10px}
+.check-row .mono{color:var(--text-mid)}
+.tick{color:var(--verify)}
+.miss{color:var(--flag)}
+.miss-row{border-color:rgba(214,154,71,.35); background:rgba(214,154,71,.05)}
+
+/* ---- Coverage table ---- */
+.cov-table{width:100%; border-collapse:collapse; font-size:14px}
+.cov-table th{
+  text-align:left; font-family:var(--font-mono); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--text-low); font-weight:500; padding:0 16px 14px; border-bottom:1px solid var(--hairline-strong)
+}
+.cov-table td{padding:16px; border-bottom:1px solid var(--hairline); vertical-align:top; color:var(--text-mid)}
+.cov-table td:first-child{color:var(--text-hi); font-weight:500}
+.cov-divider td{padding-top:30px; color:var(--text-low); font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; border:0}
+
+/* ---- Roadmap band (walled garden) ---- */
+.roadmap{
+  background:
+    radial-gradient(1000px 500px at 50% 0%, rgba(59,91,255,.10), transparent 60%),
+    var(--navy-950);
+  border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);
+}
+.roadmap .intro-tag{color:var(--text-low)}
+.road-card{background:rgba(11,20,36,.5); border:1px dashed var(--hairline-strong)}
+.road-card h3{color:var(--text-hi); margin:14px 0 8px}
+.road-card p{font-size:14px}
+
+/* ---- Tiers ---- */
+.tier{display:flex; flex-direction:column}
+.tier .job{font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-300); margin-bottom:6px}
+.tier h3{font-size:26px; margin-bottom:12px}
+.tier ul{list-style:none; margin:18px 0 24px; display:flex; flex-direction:column; gap:10px; flex:1}
+.tier li{font-size:14px; padding-left:22px; position:relative}
+.tier li::before{content:"—"; position:absolute; left:0; color:var(--blue-400)}
+.tier .btn{width:100%; justify-content:center; margin-top:auto}
+
+/* ---- Pilot ---- */
+.pilot-card{
+  background:linear-gradient(160deg, rgba(59,91,255,.14), rgba(11,30,51,.4));
+  border:1px solid rgba(59,91,255,.28);
+  border-radius:20px; padding:clamp(32px,5vw,56px);
+}
+.pilot-terms{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:32px 0}
+@media(max-width:720px){.pilot-terms{grid-template-columns:repeat(2,1fr)}}
+.pilot-terms .t{border-left:1px solid var(--hairline-strong); padding-left:14px}
+.pilot-terms .t b{display:block; color:var(--text-hi); font-family:var(--font-serif); font-size:24px; font-weight:500}
+.pilot-terms .t span{font-size:13px; color:var(--text-low)}
+.form-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px}
+.form-row input{
+  flex:1; min-width:180px; background:var(--navy-900); border:1px solid var(--hairline-strong);
+  border-radius:10px; padding:13px 15px; color:var(--text-hi); font-family:var(--font-sans); font-size:15px;
+}
+.form-row input::placeholder{color:var(--text-low)}
+.form-row input:focus{outline:2px solid var(--blue-500); outline-offset:1px}
+
+/* ---- FAQ ---- */
+.faq details{border-bottom:1px solid var(--hairline); padding:22px 0}
+.faq summary{
+  cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;
+  color:var(--text-hi); font-size:18px; font-family:var(--font-serif);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font-family:var(--font-mono); font-size:12px; color:var(--blue-300); margin-right:14px}
+.faq summary .plus{color:var(--blue-400); font-size:22px; transition:.2s}
+.faq details[open] summary .plus{transform:rotate(45deg)}
+.faq p{margin-top:14px; max-width:var(--prose); font-size:15px}
+
+/* ---- Footer ---- */
+footer{border-top:1px solid var(--hairline); padding:64px 0 40px; position:relative}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:48px}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot-col h4{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-low); margin-bottom:16px; font-weight:500}
+.foot-col a{display:block; color:var(--text-mid); font-size:14px; margin-bottom:10px}
+.disclaimer{
+  border:1px solid var(--hairline); border-radius:12px; padding:20px 24px;
+  font-size:13px; color:var(--text-low); max-width:760px; line-height:1.65;
+}
+.foot-base{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:36px; padding-top:24px; border-top:1px solid var(--hairline); flex-wrap:wrap; font-size:13px; color:var(--text-low)}
+
+/* ---- Reveal animation ---- */
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none}}
+
+/* skip link */
+.skip{position:absolute; left:-999px; top:0; background:var(--blue-500); color:#fff; padding:10px 16px; border-radius:0 0 8px 0; z-index:100}
+.skip:focus{left:0}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="wrap">
+<div class="backdrop-fade" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+        <rect x="10" y="10" width="76" height="76" rx="22" fill="none" stroke="rgba(160,190,230,.25)"/>
+        <path d="M28 66 V34 L48 54 L68 34 V66" stroke="#EDF2FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="54" r="4.5" fill="#3B5BFF"/>
+      </svg>
+      <span>Mizan</span>
+    </div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why Mizan</a>
+      <a href="#shariah">Shariah</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <a href="#pilot" class="btn btn-primary" style="padding:10px 18px">Request pilot access</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ §1 HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Regulatory intelligence for Islamic financial institutions</p>
+      <h1>Know what changed. Prove you didn&rsquo;t miss it.</h1>
+      <p class="lead">Mizan monitors every Securities Commission and Bank Negara Malaysia channel and tells your compliance team, in plain English, what changed, who it binds, and the deadline &mdash; quoted from source, or marked &ldquo;not stated.&rdquo; Never guessed.</p>
+      <div class="cta-row">
+        <a href="#pilot" class="btn btn-primary">Request pilot access</a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+      <div class="trust-strip mono">
+        <span>Monitoring SC &amp; BNM</span><span class="dot"></span>
+        <span>New documents detected within hours</span><span class="dot"></span>
+        <span>Every claim linked to source</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="frag f1">SC/GD/2026/07 &mdash; Guidelines on Digital Asset Custody&hellip; effective 90 days from date of issuance&hellip;</div>
+      <div class="frag f2">BNM/RH/PD 032-14 Shariah Governance Policy &mdash; paragraph 8.3 amended to require&hellip;</div>
+      <div class="frag f3">Exposure Draft: Tokenised Capital Market Products &mdash; consultation closes 45 days from&hellip;</div>
+      <div class="frag f4">PN-19/2026 Practice Note on Shariah-Compliant Digital Assets&hellip;</div>
+      <div class="brief-card">
+        <div class="brief-chips">
+          <span class="brief-chip reg">BNM</span>
+          <span class="brief-chip shariah">Shariah-relevant</span>
+        </div>
+        <h3 class="brief-title">Shariah Governance Policy Document &mdash; Amendment to &sect;8.3</h3>
+        <dl style="margin:0">
+          <div class="brief-row"><dt>Binds</dt><dd>Islamic banks, takaful operators</dd></div>
+          <div class="brief-row"><dt>Effective</dt><dd>12 Sept 2026</dd></div>
+          <div class="brief-row"><dt>Action</dt><dd>Update SC minutes template</dd></div>
+        </dl>
+      </div>
+      <p class="visual-caption">[Illustrative example &mdash; not an actual filing]</p>
+    </div>
+  </div>
+
+  <div class="container" style="margin-top:64px">
+    <div class="product-frame reveal">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="placeholder-note">
+        <strong>[ PLACEHOLDER — PRODUCT PREVIEW ]</strong>
+        Real screenshot of the 08:00 digest goes here, or an honest schematic mockup.<br>Never a hallucinated UI. &mdash; Pilot, Q3 2026
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §2 THE PROBLEM ============ -->
+<section id="problem">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker">The problem</p>
+      <h2>The failure mode is silent.</h2>
+      <p class="sub">Every morning, a compliance officer opens six to ten regulator pages by hand &mdash; checking whether anything moved. The risk isn&rsquo;t the tedium. It&rsquo;s that you don&rsquo;t find out you missed something until it&rsquo;s already been missed.</p>
+    </div>
+    <div class="grid g-2" style="align-items:center">
+      <div class="checklist reveal">
+        <div class="check-row"><span class="tick">&#10003;</span><span class="mono">sc.com.my &mdash; Resolutions &amp; guidelines</span></div>
+        <div class="check-row"><span class="tick">&#10003;</span><span class="mono">sc.com.my &mdash; SAC rulings</span></div>
+        <div class="check-row"><span class="tick">&#10003;</span><span class="mono">bnm.gov.my &mdash; Policy documents</span></div>
+        <div class="check-row miss-row"><span class="miss">?</span><span class="mono">bnm.gov.my &mdash; Exposure drafts <span style="color:var(--flag)">(amended overnight &mdash; not seen)</span></span></div>
+        <div class="check-row"><span class="tick">&#10003;</span><span class="mono">Shariah-compliant securities list</span></div>
+      </div>
+      <div class="reveal">
+        <p class="lead" style="font-family:var(--font-serif); color:var(--text-hi); font-size:24px; line-height:1.3">&ldquo;We only knew we&rsquo;d missed the amendment when the examiner asked about it.&rdquo;</p>
+        <p class="mono" style="color:var(--text-low); margin-top:16px">[PLACEHOLDER &mdash; illustrative, replace with a real, attributable quote or remove]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §3 HOW IT WORKS ============ -->
+<section id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker">How it works</p>
+      <h2>Watch. Verify. Deliver.</h2>
+    </div>
+    <div class="grid g-3">
+      <div class="card reveal">
+        <div class="step-num">STEP 01</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Watch every channel</h3>
+        <p class="sub" style="margin-top:10px; font-size:15px">Every SC and BNM channel, continuously. New or amended documents are detected within hours &mdash; not at the next manual review.</p>
+      </div>
+      <div class="card reveal">
+        <div class="step-num">STEP 02</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12l5 5L20 6"/></svg>
+        <h3>Verify against source</h3>
+        <p class="sub" style="margin-top:10px; font-size:15px">Every claim is checked against the source document. The deadline is quoted verbatim or marked &ldquo;not stated.&rdquo; Anything it can&rsquo;t verify is flagged, not hidden.</p>
+      </div>
+      <div class="card reveal">
+        <div class="step-num">STEP 03</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h18M3 12h18M3 19h12"/></svg>
+        <h3>Deliver a filtered digest</h3>
+        <p class="sub" style="margin-top:10px; font-size:15px">At 08:00: what changed, who it binds, the deadline, and whether it touches Shariah governance &mdash; and why &mdash; with a link to every source.</p>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <p class="mono" style="color:var(--text-mid)"><span style="color:var(--flag)">DEADLINE: not stated in source.</span> &nbsp;Mizan will not invent one. When the source is silent, it says so &mdash; and links you to the passage so you can decide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §4 WHY MIZAN (four pillars — your existing section slots here) ============ -->
+<section id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker">Why Mizan</p>
+      <h2>Four things a summary can&rsquo;t give you.</h2>
+      <p class="sub">[PLACEHOLDER SECTION &mdash; reserved for your already-built four-pillar block. Drop-in target below; tokens will reconcile to your code.]</p>
+    </div>
+    <div class="grid g-4">
+      <div class="card reveal"><h3 style="color:var(--text-hi)">Verified</h3><p style="margin-top:10px; font-size:14px">Every claim traced to the source it came from.</p></div>
+      <div class="card reveal"><h3 style="color:var(--text-hi)">Grounded</h3><p style="margin-top:10px; font-size:14px">Nothing asserted beyond what the document says.</p></div>
+      <div class="card reveal"><h3 style="color:var(--text-hi)">Collective <span class="chip soon" style="vertical-align:middle">As the network grows</span></h3><p style="margin-top:10px; font-size:14px">See how the market read a change &mdash; a forward-looking capability, not a live feature today.</p></div>
+      <div class="card reveal"><h3 style="color:var(--text-hi)">Enduring</h3><p style="margin-top:10px; font-size:14px">A record that outlasts staff turnover.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §5 SHARIAH-FIRST ============ -->
+<section id="shariah">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker">Shariah-first</p>
+      <h2>Shariah is a first-class object, not a tag.</h2>
+      <p class="sub">SAC rulings, Shariah governance requirements, the Shariah-compliant securities list, and Islamic product structures are treated as what they are &mdash; not bolted onto a Western taxonomy. Every classification is shown against a defined test, and formatted committee-ready.</p>
+    </div>
+    <div class="grid g-4" style="margin-bottom:32px">
+      <div class="card reveal"><span class="mono" style="color:var(--blue-300)">SAC</span><h3 style="color:var(--text-hi); margin-top:10px">SAC rulings</h3></div>
+      <div class="card reveal"><span class="mono" style="color:var(--blue-300)">GOV</span><h3 style="color:var(--text-hi); margin-top:10px">Governance requirements</h3></div>
+      <div class="card reveal"><span class="mono" style="color:var(--blue-300)">LIST</span><h3 style="color:var(--text-hi); margin-top:10px">Compliant securities list</h3></div>
+      <div class="card reveal"><span class="mono" style="color:var(--blue-300)">STRUCT</span><h3 style="color:var(--text-hi); margin-top:10px">Product structures</h3></div>
+    </div>
+    <div class="card reveal" style="border-color:rgba(59,91,255,.28)">
+      <span class="chip verify">Worked example</span>
+      <p style="margin-top:16px; color:var(--text-hi); font-family:var(--font-serif); font-size:20px">Classified as touching Shariah governance because&hellip;</p>
+      <p class="mono" style="margin-top:12px; color:var(--text-low)">[PLACEHOLDER &mdash; a real classification shown against the specific test that triggered it, formatted for the committee. Replace with an actual worked case.]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §6 WHY NOT IN-HOUSE / LLM ============ -->
+<section id="objection">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker">The honest objection</p>
+      <h2>&ldquo;Why not just do this in-house, or with an LLM?&rdquo;</h2>
+      <p class="sub">Any capable team can summarise a regulatory PDF. The hard part isn&rsquo;t the summary &mdash; it&rsquo;s proving completeness, and reconstructing what was known and when after the person who knew it has moved on.</p>
+    </div>
+    <div class="grid g-4" style="margin-bottom:36px">
+      <div class="card reveal"><h3 style="color:var(--text-hi)">Guaranteed coverage</h3><p style="margin-top:10px; font-size:14px">A documented scope, monitored continuously &mdash; not &ldquo;whoever remembered to check.&rdquo;</p></div>
+      <div class="card reveal"><h3 style="color:var(--text-hi)">Verified grounding</h3><p style="margin-top:10px; font-size:14px">Claims tied to source, with the unverifiable flagged rather than smoothed over.</p></div>
+      <div class="card reveal"><h3 style="color:var(--text-hi)">An audit trail</h3><p style="margin-top:10px; font-size:14px">A defensible record of what was surfaced, when, and from where.</p></div>
+      <div class="card reveal"><h3 style="color:var(--text-hi)">Outlasts turnover</h3><p style="margin-top:10px; font-size:14px">The institutional memory stays when the analyst leaves.</p></div>
+    </div>
+    <div class="callout reveal" style="border-color:var(--blue-500)">
+      <p style="color:var(--text-hi); font-family:var(--font-serif); font-size:clamp(22px,3vw,30px); line-height:1.3">The question isn&rsquo;t &ldquo;could I build this?&rdquo; It&rsquo;s &ldquo;could I defend what I built to an auditor?&rdquo;</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §7 COVERAGE (now) ============ -->
+<section id="coverage">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker">Coverage</p>
+      <h2>What&rsquo;s monitored today.</h2>
+      <p class="sub">A documented coverage scope &mdash; the exact channels Mizan watches now. Expansion coverage appears below as clearly-future packs.</p>
+    </div>
+    <div class="card reveal" style="padding:8px 8px 0">
+      <table class="cov-table">
+        <thead><tr><th>Regulator</th><th>Channel</th><th>What&rsquo;s captured</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Securities Commission (SC)</td><td>[Placeholder channel]</td><td>[Placeholder &mdash; new &amp; amended documents]</td><td><span class="chip live">Live</span></td></tr>
+          <tr><td>Securities Commission (SC)</td><td>[Placeholder channel]</td><td>[Placeholder]</td><td><span class="chip live">Live</span></td></tr>
+          <tr><td>Bank Negara Malaysia (BNM)</td><td>[Placeholder channel]</td><td>[Placeholder]</td><td><span class="chip live">Live</span></td></tr>
+          <tr><td>Bank Negara Malaysia (BNM)</td><td>[Placeholder channel]</td><td>[Placeholder]</td><td><span class="chip live">Live</span></td></tr>
+          <tr class="cov-divider"><td colspan="4">Future coverage packs &mdash; not available today</td></tr>
+          <tr><td>Bursa Malaysia &amp; Labuan</td><td>[Placeholder]</td><td>[Placeholder]</td><td><span class="chip soon">Rolling out</span></td></tr>
+          <tr><td>Indonesia (OJK)</td><td>[Placeholder]</td><td>[Placeholder]</td><td><span class="chip soon">Rolling out</span></td></tr>
+          <tr><td>Gulf &middot; Pakistan</td><td>[Placeholder]</td><td>[Placeholder]</td><td><span class="chip soon">Rolling out</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mono" style="color:var(--text-low); margin-top:16px">[PLACEHOLDER &mdash; replace channel names with your real, exact SC &amp; BNM monitoring scope. This table is your credibility; nothing here should be invented.]</p>
+  </div>
+</section>
+
+<!-- ============ §8 ROADMAP (walled garden) ============ -->
+<section id="roadmap" class="roadmap">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker" style="color:var(--flag)">Roadmap</p>
+      <h2>Where Mizan is going.</h2>
+      <p class="sub intro-tag">Not available today. Each of the following is in development &mdash; shown so you can see the direction, not sold as a live feature.</p>
+    </div>
+    <div class="grid g-3">
+      <div class="card road-card reveal"><span class="chip soon">Coming soon</span><h3>Audit Assist</h3><p>Examiner-ready assurance reports and evidence packs: documented scope plus proof nothing in scope was missed, exportable for exams and internal audit.</p></div>
+      <div class="card road-card reveal"><span class="chip soon">Coming soon</span><h3>Obligation Mapping</h3><p>Map each regulatory change to your own policies and controls &mdash; so you see which of your controls it touches, not just what changed.</p></div>
+      <div class="card road-card reveal"><span class="chip soon">Coming soon</span><h3>Compliance Copilot</h3><p>Ask across the full regulatory history in plain language &mdash; &ldquo;what applies to our sukuk issuance?&rdquo;</p></div>
+      <div class="card road-card reveal"><span class="chip soon">As the network grows</span><h3>Peer Pulse</h3><p>Anonymised benchmarking: how comparable institutions are reading and actioning a change.</p></div>
+      <div class="card road-card reveal"><span class="chip soon">Rolling out</span><h3>Wider coverage</h3><p>Bursa &amp; Labuan, then Indonesia (OJK), the Gulf, and Pakistan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §9 PRODUCT TIERS ============ -->
+<section id="tiers">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker">Product</p>
+      <h2>Three tiers, by the job they do.</h2>
+    </div>
+    <div class="grid g-3">
+      <div class="card tier reveal">
+        <div class="job">Watch &mdash; Know</div>
+        <h3>Watch</h3>
+        <p style="font-size:14px">Know what changed, and that you didn&rsquo;t miss it.</p>
+        <ul>
+          <li>The daily 08:00 digest</li>
+          <li>Searchable archive</li>
+          <li>Source links on every item</li>
+        </ul>
+        <a href="#pilot" class="btn btn-ghost">Talk to us</a>
+      </div>
+      <div class="card tier reveal" style="border-color:rgba(59,91,255,.28)">
+        <div class="job">Comply &mdash; Prove</div>
+        <h3>Comply</h3>
+        <p style="font-size:14px">Prove coverage and completeness when it&rsquo;s asked of you.</p>
+        <ul>
+          <li>Everything in Watch</li>
+          <li>Assurance &amp; evidence layer <span class="chip soon" style="margin-left:4px">Roadmap</span></li>
+          <li>Exportable records</li>
+        </ul>
+        <a href="#pilot" class="btn btn-primary">Talk to us</a>
+      </div>
+      <div class="card tier reveal">
+        <div class="job">Group &mdash; Embed</div>
+        <h3>Group</h3>
+        <p style="font-size:14px">Embed monitoring across a group of entities.</p>
+        <ul>
+          <li>Everything in Comply</li>
+          <li>Multi-entity deployment</li>
+          <li>[Placeholder &mdash; group controls]</li>
+        </ul>
+        <a href="#pilot" class="btn btn-ghost">Talk to us</a>
+      </div>
+    </div>
+    <p class="mono" style="color:var(--text-low); margin-top:20px">Pricing on request. Capabilities tagged &ldquo;Roadmap&rdquo; are not yet available.</p>
+  </div>
+</section>
+
+<!-- ============ §10 PILOT ============ -->
+<section id="pilot">
+  <div class="container">
+    <div class="pilot-card reveal">
+      <p class="eyebrow section-kicker">Pilot programme</p>
+      <h2 style="max-width:640px">Run Mizan against your own regulators for four weeks.</h2>
+      <div class="pilot-terms">
+        <div class="t"><b>Free</b><span>Four-week pilot</span></div>
+        <div class="t"><b>~20 min</b><span>Feedback per week</span></div>
+        <div class="t"><b>Nothing</b><span>To install</span></div>
+        <div class="t"><b>Honest</b><span>If it&rsquo;s useless, tell us</span></div>
+      </div>
+      <p class="sub" style="max-width:var(--prose); margin-bottom:24px">If it&rsquo;s useless, that&rsquo;s the most valuable thing you can tell us. Your data stays yours &mdash; see how we handle it.</p>
+      <form class="form-row" onsubmit="return false" aria-label="Request pilot access">
+        <input type="text" placeholder="Name" aria-label="Name">
+        <input type="text" placeholder="Institution" aria-label="Institution">
+        <input type="email" placeholder="Work email" aria-label="Work email">
+        <button type="submit" class="btn btn-primary">Request pilot access</button>
+      </form>
+      <p class="mono" style="color:var(--text-low); margin-top:14px">PILOT COHORT &mdash; Q3 2026 &nbsp;&middot;&nbsp; [PLACEHOLDER &mdash; wire form to your destination: email / Formspree / Airtable]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §11 FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow section-kicker">FAQ</p>
+      <h2>Questions a compliance team asks.</h2>
+    </div>
+    <div class="faq reveal" style="max-width:820px">
+      <details><summary><span><span class="q">01</span>Why does real-time monitoring beat a periodic manual check?</span><span class="plus">+</span></summary><p>Because the gap between checks is where things go missing. A document amended overnight is caught within hours, not at the next review cycle &mdash; and you have a record that it was caught. [Placeholder &mdash; expand with specifics.]</p></details>
+      <details><summary><span><span class="q">02</span>Who is Mizan for?</span><span class="plus">+</span></summary><p>Heads of Compliance, CROs, and Shariah committee secretariats at Islamic financial institutions &mdash; Malaysia first. [Placeholder.]</p></details>
+      <details><summary><span><span class="q">03</span>How does it decide Shariah relevance?</span><span class="plus">+</span></summary><p>Each item is assessed against defined tests for Shariah governance, and the reason is shown alongside the classification. [Placeholder &mdash; describe the test.]</p></details>
+      <details><summary><span><span class="q">04</span>What happens when it&rsquo;s unsure?</span><span class="plus">+</span></summary><p>It flags it. Deadlines that aren&rsquo;t in the source are marked &ldquo;not stated&rdquo; rather than guessed, and anything it can&rsquo;t verify is surfaced for a human, not hidden.</p></details>
+      <details><summary><span><span class="q">05</span>What exactly is monitored today?</span><span class="plus">+</span></summary><p>The SC and BNM channels listed under Coverage. [Placeholder &mdash; keep in sync with the coverage table.]</p></details>
+      <details><summary><span><span class="q">06</span>How is our data handled?</span><span class="plus">+</span></summary><p>[Placeholder &mdash; data handling summary; link to the full privacy page.]</p></details>
+      <details><summary><span><span class="q">07</span>Is this legal or Shariah advice?</span><span class="plus">+</span></summary><p>No. Mizan is a supplementary alerting tool. It is not legal, compliance, or Shariah advice, and does not replace your own regulatory monitoring obligations.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ §12 FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="brand" style="margin-bottom:16px">
+          <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="10" y="10" width="76" height="76" rx="22" fill="none" stroke="rgba(160,190,230,.25)"/><path d="M28 66 V34 L48 54 L68 34 V66" stroke="#EDF2FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="54" r="4.5" fill="#3B5BFF"/></svg>
+          <span>Mizan</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-low); max-width:280px">The compliance operating system for Islamic financial institutions. Starting with regulatory change.</p>
+      </div>
+      <div class="foot-col"><h4>Product</h4><a href="#how">How it works</a><a href="#coverage">Coverage</a><a href="#tiers">Tiers</a><a href="#roadmap">Roadmap</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="#pilot">Pilot programme</a><a href="#faq">FAQ</a><a href="#">Contact [placeholder]</a></div>
+      <div class="foot-col"><h4>Legal</h4><a href="#">Privacy &amp; data [placeholder]</a><a href="#">Terms [placeholder]</a></div>
+    </div>
+    <div class="disclaimer">
+      Mizan is a supplementary alerting tool. It is not legal, compliance, or Shariah advice, and does not replace an institution&rsquo;s own regulatory monitoring obligations.
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Mizan [placeholder entity name &middot; jurisdiction].</span>
+      <span class="mono">Built for accuracy, not spin.</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+/* Scroll reveal — guarded by reduced-motion */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+
+/* Glowing card border — a bright conic light chases the pointer around
+   each card's edge (plus a blurred bloom behind it) whenever the cursor
+   is anywhere near or over the card. Ported from Aceternity UI's
+   GlowingEffect (originally React + motion/react) to plain JS, since
+   this site has no framework runtime. Properties are set once per card
+   (on the card itself) and inherit down into both glow layers. One
+   shared rAF loop drives every card instead of a per-card listener. */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var PROXIMITY = 140;        // px beyond the card edge that still counts as "near"
+  var INACTIVE_ZONE = 0.03;   // fraction of the card's half-size that's a dead zone at its center
+
+  var glows = [];
+  document.querySelectorAll('.card:not(.road-card)').forEach(function(card){
+    var fx = document.createElement('div');
+    fx.className = 'glow-fx';
+    fx.setAttribute('aria-hidden', 'true');
+    var bloom = document.createElement('div');
+    bloom.className = 'glow-bloom';
+    bloom.setAttribute('aria-hidden', 'true');
+    card.appendChild(bloom);
+    card.appendChild(fx);
+    glows.push({ card: card, angle: 0 });
+  });
+  if (!glows.length) return;
+
+  var lastX = -9999, lastY = -9999, scheduled = false;
+
+  function update(){
+    scheduled = false;
+    glows.forEach(function(g){
+      var r = g.card.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return; // skip offscreen cards
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dist = Math.hypot(lastX - cx, lastY - cy);
+      var inactiveRadius = 0.5 * Math.min(r.width, r.height) * INACTIVE_ZONE;
+      if (dist < inactiveRadius) { g.card.style.setProperty('--glow-active', '0'); return; }
+      var isActive = lastX > r.left - PROXIMITY && lastX < r.right + PROXIMITY &&
+                     lastY > r.top - PROXIMITY && lastY < r.bottom + PROXIMITY;
+      g.card.style.setProperty('--glow-active', isActive ? '1' : '0');
+      if (!isActive) return;
+      var target = (180 * Math.atan2(lastY - cy, lastX - cx)) / Math.PI + 90;
+      var diff = ((target - g.angle + 180) % 360) - 180;
+      g.angle += diff;
+      g.card.style.setProperty('--glow-start', String(g.angle));
+    });
+  }
+
+  function schedule(){
+    if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
+  }
+
+  window.addEventListener('pointermove', function(e){ lastX = e.clientX; lastY = e.clientY; schedule(); }, { passive: true });
+  window.addEventListener('scroll', schedule, { passive: true });
+})();
+</script>
+</body>
+</html>
