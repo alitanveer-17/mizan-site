@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product — Mizan</title>
+<meta name="description" content="A live sample of the Mizan digest — filter and search regulatory briefs by source, Shariah relevance, and urgency, the way your compliance team would on a Monday morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1E33; --ink-900:#071627; --ink-950:#040D1A;
+  --panel:#0E2236; --panel-2:#12283F; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+  --signal:#3B5BFF; --signal-lite:#8098FF; --signal-soft:rgba(59,91,255,.14);
+  --t1:#EDF1F8; --t2:#9FB0C8; --t3:#5F7290; --teal:#3EAE8D; --terra:#E0876B;
+  --disp:"Fraunces",Georgia,serif; --body:"Space Grotesk",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--ink-950);color:var(--t1);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:var(--signal-lite);text-decoration:none;}
+a:hover{color:#A9B9FF;}
+button{font-family:inherit;}
+::selection{background:var(--signal-soft);color:#C7D2FF;}
+@keyframes mzGlow{0%,100%{opacity:.55;transform:translate(-50%,0) scale(1);}50%{opacity:.8;transform:translate(-50%,0) scale(1.08);}}
+@keyframes mzFloat{0%,100%{transform:translateY(0) rotate(var(--rot,0deg));}50%{transform:translateY(-16px) rotate(var(--rot,0deg));}}
+@keyframes mzRise{from{opacity:0;transform:translateY(32px) scale(.985);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes mzPulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+@keyframes mzFadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;}}
+
+.mz-section{padding:100px 24px;}
+@media (max-width:720px){.mz-section{padding:72px 20px;}}
+
+.mz-navlink{color:var(--t2);font-family:var(--body);font-size:13.5px;transition:color .15s ease;}
+.mz-navlink:hover{color:var(--t1);}
+.mz-navlink.mz-active{color:var(--t1);}
+.mz-cta-btn:hover{transform:translateY(-2px);color:var(--ink);}
+.mz-outline-btn:hover{border-color:var(--signal-lite);}
+#mz-chips button:hover{border-color:var(--signal-lite);}
+#mz-search:focus{border-color:var(--signal-lite);}
+.mz-form-input:focus{border-color:var(--signal-lite);}
+.mz-faq-item button:hover{color:var(--t1);}
+
+#mz-nav.mz-nav-scrolled{background:rgba(7,22,39,.82);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.08);}
+
+@media (max-width:900px){
+  #mz-navlinks a:not(.mz-cta-btn){display:none;}
+}
+@media (max-width:760px){
+  .mz-grid-2, .mz-grid-3{grid-template-columns:1fr!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="mz-root" style="background:var(--ink-950);overflow:hidden;">
+
+<!-- ============ NAV ============ -->
+<header id="mz-nav" style="position:fixed;top:0;left:0;right:0;z-index:80;transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;border-bottom:1px solid transparent;">
+  <div style="max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:11px;color:var(--t1);">
+      <svg width="30" height="30" viewBox="0 0 96 96" fill="none"><rect x="10" y="10" width="76" height="76" rx="22" fill="#fff"/><path d="M28 66 V34 L48 54 L68 34 V66" stroke="#0B1E33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="54" r="4.5" fill="#3B5BFF"/></svg>
+      <span style="font-size:21px;font-weight:600;letter-spacing:-.02em;">Mizan</span>
+    </a>
+    <nav id="mz-navlinks" style="display:flex;align-items:center;gap:4px;">
+      <a href="product.html" class="mz-navlink mz-active" style="padding:8px 14px;border-radius:8px;">Product</a>
+      <a href="about.html" class="mz-navlink" style="padding:8px 14px;border-radius:8px;">About</a>
+      <a href="pricing.html" class="mz-navlink" style="padding:8px 14px;border-radius:8px;">Pricing</a>
+      <a href="contact.html" class="mz-navlink" style="padding:8px 14px;border-radius:8px;">Contact</a>
+      <a href="contact.html" class="mz-cta-btn" style="margin-left:12px;padding:10px 18px;border-radius:10px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;white-space:nowrap;transition:transform .15s ease;">Request access</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ PRODUCT INTRO ============ -->
+<section style="position:relative;padding:150px 24px 60px;text-align:center;background:radial-gradient(130% 90% at 50% -25%,#1B3A79 0%,#12294A 30%,#0B1E33 52%,#071627 74%,#040D1A 100%);">
+  <div style="position:relative;max-width:800px;margin:0 auto;">
+    <p data-reveal style="font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal-lite);margin:0 0 18px;">The product</p>
+    <h1 data-reveal style="font-family:var(--disp);font-weight:400;font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.015em;margin:0 auto 20px;max-width:16ch;text-wrap:balance;">Everything a compliance lead needs, on one board.</h1>
+    <p data-reveal style="font-size:17px;color:var(--t2);max-width:60ch;margin:0 auto;">Mizan mirrors the format your team already thinks in. Below is a live sample of the digest — filter and search it the way you would on a Monday morning.</p>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE DIGEST BOARD ============ -->
+<section id="product" class="mz-section" style="max-width:1180px;margin:0 auto;">
+  <div data-reveal style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:24px;">
+    <div id="mz-chips" style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button data-chip="all" style="font-family:var(--mono);font-size:12.5px;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--signal);background:var(--signal);color:#fff;font-weight:600;">All sources</button>
+      <button data-chip="SC" style="font-family:var(--mono);font-size:12.5px;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--t2);">SC Malaysia</button>
+      <button data-chip="BNM" style="font-family:var(--mono);font-size:12.5px;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--t2);">BNM</button>
+      <button data-chip="shariah" style="font-family:var(--mono);font-size:12.5px;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--t2);">Shariah-relevant</button>
+      <button data-chip="urgent" style="font-family:var(--mono);font-size:12.5px;padding:9px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line-2);background:transparent;color:var(--t2);">Urgent (&lt;30d)</button>
+    </div>
+    <input id="mz-search" placeholder="Search briefs, codes, bindings…" style="width:280px;max-width:60vw;padding:11px 15px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);color:var(--t1);font-family:var(--body);font-size:13.5px;outline:none;" />
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;font-family:var(--mono);font-size:12px;color:var(--t3);letter-spacing:.03em;">
+    <span id="mz-count">8 briefs in view</span>
+    <span>Sorted by deadline</span>
+  </div>
+
+  <div id="mz-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;"></div>
+  <p id="mz-empty" style="display:none;text-align:center;color:var(--t3);font-size:14px;padding:48px 0;">No entries match that filter. Mizan would surface the next matching item the moment it's scanned.</p>
+</section>
+
+<!-- ============ FEATURES GRID ============ -->
+<section class="mz-section" style="max-width:1180px;margin:0 auto;border-top:1px solid var(--line);">
+  <div data-reveal style="text-align:center;max-width:640px;margin:0 auto 44px;">
+    <p style="font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal-lite);margin:0 0 16px;">What's inside</p>
+    <h2 style="font-family:var(--disp);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;">More than an alert feed</h2>
+  </div>
+  <div class="mz-grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left;">
+    <div data-reveal style="background:linear-gradient(180deg,#0F2439,#0A1828);border:1px solid var(--line);border-radius:16px;padding:30px;">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--signal-lite);letter-spacing:.06em;margin-bottom:14px;">TWO-TIER MODEL</div>
+      <h3 style="font-family:var(--disp);font-size:21px;font-weight:500;margin:0 0 10px;">SAC &amp; Committee split</h3>
+      <p style="font-size:14px;color:var(--t2);margin:0;">Every brief maps to the body that owns the decision — the Shariah Advisory Council or your internal Committee.</p>
+    </div>
+    <div data-reveal data-reveal-delay="60" style="background:linear-gradient(180deg,#0F2439,#0A1828);border:1px solid var(--line);border-radius:16px;padding:30px;">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--signal-lite);letter-spacing:.06em;margin-bottom:14px;">STRUCTURED FIELDS</div>
+      <h3 style="font-family:var(--disp);font-size:21px;font-weight:500;margin:0 0 10px;">Consistent extraction</h3>
+      <p style="font-size:14px;color:var(--t2);margin:0;">Bindings, issue and effective dates, required action and deadline — the same shape on every entry, every time.</p>
+    </div>
+    <div data-reveal data-reveal-delay="120" style="background:linear-gradient(180deg,#0F2439,#0A1828);border:1px solid var(--line);border-radius:16px;padding:30px;">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--signal-lite);letter-spacing:.06em;margin-bottom:14px;">FILTER &amp; SEARCH</div>
+      <h3 style="font-family:var(--disp);font-size:21px;font-weight:500;margin:0 0 10px;">Slice it like a lead</h3>
+      <p style="font-size:14px;color:var(--t2);margin:0;">By regulator, institution type, Shariah relevance, or urgency — with full-text search across the archive.</p>
+    </div>
+    <div data-reveal data-reveal-delay="180" style="background:linear-gradient(180deg,#0F2439,#0A1828);border:1px solid var(--line);border-radius:16px;padding:30px;">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--signal-lite);letter-spacing:.06em;margin-bottom:14px;">COMPLIANCE CLOCK</div>
+      <h3 style="font-family:var(--disp);font-size:21px;font-weight:500;margin:0 0 10px;">Deadline tracking</h3>
+      <p style="font-size:14px;color:var(--t2);margin:0;">Days-to-effective on every brief, sorted so the nearest obligation is always at the top of the board.</p>
+    </div>
+    <div data-reveal data-reveal-delay="240" style="background:linear-gradient(180deg,#0F2439,#0A1828);border:1px solid var(--line);border-radius:16px;padding:30px;">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--signal-lite);letter-spacing:.06em;margin-bottom:14px;">ARCHIVE</div>
+      <h3 style="font-family:var(--disp);font-size:21px;font-weight:500;margin:0 0 10px;">Never re-read</h3>
+      <p style="font-size:14px;color:var(--t2);margin:0;">A searchable history of everything scanned, so a circular from last quarter is one query away.</p>
+    </div>
+    <div data-reveal data-reveal-delay="300" style="background:linear-gradient(180deg,#0F2439,#0A1828);border:1px solid var(--line);border-radius:16px;padding:30px;">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--signal-lite);letter-spacing:.06em;margin-bottom:14px;">COVERAGE</div>
+      <h3 style="font-family:var(--disp);font-size:21px;font-weight:500;margin:0 0 10px;">Malaysia, then ASEAN</h3>
+      <p style="font-size:14px;color:var(--t2);margin:0;">Full SC Malaysia and BNM monitoring today, with regional regulators on the roadmap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="mz-section" style="max-width:1120px;margin:0 auto;border-top:1px solid var(--line);">
+  <div data-reveal style="text-align:center;max-width:720px;margin:0 auto 52px;">
+    <p style="font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal-lite);margin:0 0 16px;">Where it goes</p>
+    <h2 style="font-family:var(--disp);font-weight:400;font-size:clamp(28px,4.4vw,44px);line-height:1.12;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance;">The digest gets us in the door. It isn't the destination.</h2>
+    <p style="font-size:16px;color:var(--t2);margin:0 auto;max-width:56ch;">Today's MVP is regulatory horizon-scanning. From there, Mizan branches into two tracks — one broadens from alerting to managing, the other goes deeper where no incumbent builds at all.</p>
+  </div>
+  <div class="mz-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+    <div data-reveal style="background:linear-gradient(180deg,#0F2439,#0A1828);border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:14px;padding:34px;">
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--signal-lite);margin-bottom:8px;">TRACK 01 · BROADER</div>
+      <h3 style="font-family:var(--disp);font-size:23px;font-weight:500;margin:0 0 8px;">All-in-one compliance assistant</h3>
+      <p style="font-size:14px;color:var(--t2);margin:0 0 22px;">From alerting to <em style="font-style:italic;color:var(--t1);">managing</em> — the system of record for the whole function.</p>
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;">
+        <li style="display:flex;gap:12px;font-size:14px;color:var(--t2);"><span style="color:var(--signal-lite);font-family:var(--mono);font-size:12px;flex-shrink:0;">01</span><span><b style="color:var(--t1);font-weight:500;">Obligation mapping</b> — each change linked to the internal control library.</span></li>
+        <li style="display:flex;gap:12px;font-size:14px;color:var(--t2);"><span style="color:var(--signal-lite);font-family:var(--mono);font-size:12px;flex-shrink:0;">02</span><span><b style="color:var(--t1);font-weight:500;">Task routing</b> — obligations assigned to owners, with escalation.</span></li>
+        <li style="display:flex;gap:12px;font-size:14px;color:var(--t2);"><span style="color:var(--signal-lite);font-family:var(--mono);font-size:12px;flex-shrink:0;">03</span><span><b style="color:var(--t1);font-weight:500;">Compliance copilot</b> — natural-language Q&amp;A across the corpus.</span></li>
+        <li style="display:flex;gap:12px;font-size:14px;color:var(--t2);"><span style="color:var(--signal-lite);font-family:var(--mono);font-size:12px;flex-shrink:0;">04</span><span><b style="color:var(--t1);font-weight:500;">Audit trail</b> — a defensible record of what was seen and done.</span></li>
+      </ul>
+    </div>
+    <div data-reveal data-reveal-delay="90" style="background:linear-gradient(180deg,#0F2439,#0A1828);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:14px;padding:34px;">
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--teal);margin-bottom:8px;">TRACK 02 · DEEPER</div>
+      <h3 style="font-family:var(--disp);font-size:23px;font-weight:500;margin:0 0 8px;">Deep Shariah compliance layer</h3>
+      <p style="font-size:14px;color:var(--t2);margin:0 0 22px;">Into the two-tier structure — ground <em style="font-style:italic;color:var(--t1);">no incumbent builds for</em>.</p>
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;">
+        <li style="display:flex;gap:12px;font-size:14px;color:var(--t2);"><span style="color:var(--teal);font-family:var(--mono);font-size:12px;flex-shrink:0;">01</span><span><b style="color:var(--t1);font-weight:500;">SAC ruling tracking</b> — every Advisory Council resolution, structured.</span></li>
+        <li style="display:flex;gap:12px;font-size:14px;color:var(--t2);"><span style="color:var(--teal);font-family:var(--mono);font-size:12px;flex-shrink:0;">02</span><span><b style="color:var(--t1);font-weight:500;">Standard divergence</b> — AAOIFI, IFSB and local standards where they differ.</span></li>
+        <li style="display:flex;gap:12px;font-size:14px;color:var(--t2);"><span style="color:var(--teal);font-family:var(--mono);font-size:12px;flex-shrink:0;">03</span><span><b style="color:var(--t1);font-weight:500;">Shariah routing</b> — items directed to the internal Committee.</span></li>
+        <li style="display:flex;gap:12px;font-size:14px;color:var(--t2);"><span style="color:var(--teal);font-family:var(--mono);font-size:12px;flex-shrink:0;">04</span><span><b style="color:var(--t1);font-weight:500;">Shariah audit support</b> — evidence and working papers for the review.</span></li>
+      </ul>
+    </div>
+  </div>
+  <p data-reveal style="text-align:center;font-size:15px;color:var(--t2);max-width:60ch;margin:34px auto 0;line-height:1.6;">Both tracks compound the same asset: the growing corpus of every ruling and circular Mizan has read. <em style="font-style:italic;color:var(--signal-lite);">The longer it runs, the harder it is to displace.</em></p>
+</section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section style="position:relative;padding:120px 24px;background:radial-gradient(120% 100% at 50% 120%,#1B3A79 0%,#0B1E33 45%,#040D1A 100%);overflow:hidden;">
+  <div style="position:absolute;top:14%;right:12%;--rot:-10deg;animation:mzFloat 7s ease-in-out infinite;opacity:.9;">
+    <div style="width:66px;height:66px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(59,91,255,.5);"><svg width="40" height="40" viewBox="0 0 96 96" fill="none"><path d="M28 66 V34 L48 54 L68 34 V66" stroke="#0B1E33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="54" r="5" fill="#3B5BFF"/></svg></div>
+  </div>
+  <div style="position:absolute;bottom:18%;left:10%;--rot:8deg;animation:mzFloat 8.5s ease-in-out infinite .8s;opacity:.75;">
+    <div style="width:52px;height:52px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(59,91,255,.4);"><svg width="30" height="30" viewBox="0 0 96 96" fill="none"><path d="M28 66 V34 L48 54 L68 34 V66" stroke="#0B1E33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="54" r="5" fill="#3B5BFF"/></svg></div>
+  </div>
+  <div style="position:absolute;top:60%;right:22%;--rot:16deg;animation:mzFloat 6.5s ease-in-out infinite 1.4s;opacity:.55;">
+    <div style="width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 32px rgba(59,91,255,.35);"><svg width="24" height="24" viewBox="0 0 96 96" fill="none"><path d="M28 66 V34 L48 54 L68 34 V66" stroke="#0B1E33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+  </div>
+  <div style="position:relative;max-width:600px;margin:0 auto;text-align:center;">
+    <p data-reveal style="font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal-lite);margin:0 0 18px;">Access is opening</p>
+    <h2 data-reveal style="font-family:var(--disp);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance;">Put your compliance function ahead of the inbox.</h2>
+    <p data-reveal style="font-size:16.5px;color:var(--t2);margin:0 auto 34px;max-width:48ch;">We're onboarding a small number of Malaysian Islamic financial institutions. Request access and we'll be in touch about a pilot or the waitlist.</p>
+    <a href="contact.html" data-reveal class="mz-cta-btn" style="display:inline-block;padding:15px 30px;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;transition:transform .15s ease;">Request access</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="border-top:1px solid var(--line);padding:44px 24px;">
+  <div style="max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--t1);">
+      <svg width="26" height="26" viewBox="0 0 96 96" fill="none"><rect x="10" y="10" width="76" height="76" rx="22" fill="#fff"/><path d="M28 66 V34 L48 54 L68 34 V66" stroke="#0B1E33" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="54" r="4.5" fill="#3B5BFF"/></svg>
+      <span style="font-size:18px;font-weight:600;letter-spacing:-.02em;">Mizan</span>
+    </a>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:13.5px;">
+      <a href="product.html" class="mz-navlink">Product</a>
+      <a href="about.html" class="mz-navlink">About</a>
+      <a href="pricing.html" class="mz-navlink">Pricing</a>
+      <a href="contact.html" class="mz-navlink">Contact</a>
+      <a href="mailto:hello@mizan.co" class="mz-navlink">hello@mizan.co</a>
+    </div>
+    <span style="font-size:12.5px;color:var(--t3);max-width:40ch;">© 2026 Mizan. Prototype for discussion — all digest entries are illustrative.</span>
+  </div>
+</footer>
+
+</div>
+
+<script src="mizan.js"></script>
+</body>
+</html>
